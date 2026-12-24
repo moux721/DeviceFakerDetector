@@ -1,6 +1,7 @@
 package com.example.dfdetector
 
 import android.content.Context
+import android.hardware.Sensor
 import android.hardware.SensorManager
 import android.os.Build
 import android.util.DisplayMetrics
@@ -12,7 +13,7 @@ object HardwareConsistencyChecker {
         val results = mutableListOf<CheckResult>()
 
         try {
-            val display = context.display
+            val display: Display? = context.display
             val metrics = DisplayMetrics()
             display?.getRealMetrics(metrics)
 
@@ -40,10 +41,11 @@ object HardwareConsistencyChecker {
         try {
             val sensorManager =
                 context.getSystemService(Context.SENSOR_SERVICE) as SensorManager
-            val sensors = sensorManager.getSensorList(SensorManager.TYPE_ALL)
 
-            val sensorSummary = sensors.take(20).joinToString("\n") {
-                "${it.name} | ${it.vendor} | type=${it.type} | range=${it.maximumRange}"
+            val sensors = sensorManager.getSensorList(Sensor.TYPE_ALL)
+
+            val sensorSummary = sensors.take(20).joinToString("\n") { sensor ->
+                "${sensor.name} | ${sensor.vendor} | type=${sensor.type} | range=${sensor.maximumRange}"
             }
 
             results += CheckResult(
