@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">DF Detector</string>
+    <string name="detect">开始检测</string>
+    <string name="report_title">检测结果</string>
+</resources>
